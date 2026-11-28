@@ -13,7 +13,7 @@ form.addEventListener('submit', async (event) => {
   const data = Object.fromEntries(new FormData(form));
   data.formStartedAt = formStartedAt;
 
-  if (data.company_website || Date.now() - formStartedAt < 3000) {
+  if (data.company_website !== undefined || Date.now() - formStartedAt < 3000) {
     form.reset();
     statusEl.textContent = "Thanks, we'll be in touch within one business day.";
     statusEl.classList.add('form-status--success');

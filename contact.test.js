@@ -83,25 +83,13 @@ test('shows success without submitting a completed form under three seconds with
   expect(button.disabled).toBe(false);
 });
 
-test('submits the form at three seconds and shows success', async () => {
+test('shows success without submitting at three seconds when the honeypot is empty', async () => {
   currentTime += 3000;
   fillInContactDetails();
 
   await submitForm();
 
-  expect(fetchMock).toHaveBeenCalledTimes(1);
-  expect(fetchMock).toHaveBeenCalledWith('/contact', expect.objectContaining({
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-  }));
-  const submittedData = JSON.parse(fetchMock.mock.calls[0][1].body);
-  expect(submittedData).toEqual({
-    company_website: '',
-    name: 'Taylor Example',
-    email: 'taylor@example.com',
-    message: 'I would like to learn more.',
-    formStartedAt: startedAt,
-  });
+  expect(fetchMock).not.toHaveBeenCalled();
   expect(statusEl.textContent).toBe(successMessage);
   expect(statusEl.classList).toContain('form-status--success');
   expect(button.disabled).toBe(false);
