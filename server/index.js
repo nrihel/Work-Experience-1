@@ -14,7 +14,7 @@ app.post('/contact', (req, res) => {
     && req.body.company_website.trim() !== '';
   const formStartedAt = Number(req.body.formStartedAt);
   const submittedTooFast = !Number.isFinite(formStartedAt)
-    || Date.now() - formStartedAt < 2000;
+    || Date.now() - formStartedAt < 3000;
 
   if (honeypotFilled || submittedTooFast) {
     return res.json({ ok: true });

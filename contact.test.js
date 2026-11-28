@@ -25,10 +25,7 @@ function fillInContactDetails() {
 beforeEach(() => {
   document.body.innerHTML = `
     <form id="contact-form">
-      <select name="company_website">
-        <option value="">Select a website type</option>
-        <option value="business">Business website</option>
-      </select>
+      <input type="text" name="company_website">
       <input name="name">
       <input name="email">
       <textarea name="message"></textarea>
@@ -73,8 +70,9 @@ test('shows success without submitting when the honeypot is filled', async () =>
   expect(button.disabled).toBe(false);
 });
 
-test('shows success without submitting when submitted in under two seconds', async () => {
-  currentTime += 1999;
+test('shows success without submitting a completed form under three seconds with an empty honeypot', async () => {
+  form.elements.company_website.value = '';
+  currentTime += 2999;
   fillInContactDetails();
 
   await submitForm();
@@ -85,8 +83,8 @@ test('shows success without submitting when submitted in under two seconds', asy
   expect(button.disabled).toBe(false);
 });
 
-test('submits the form after two seconds and shows success', async () => {
-  currentTime += 2000;
+test('submits the form at three seconds and shows success', async () => {
+  currentTime += 3000;
   fillInContactDetails();
 
   await submitForm();
