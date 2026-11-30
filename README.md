@@ -26,7 +26,7 @@ data/              Local contact form submissions (git-ignored)
 
 ## Contact form submissions
 
-The contact form posts to `POST /contact`. The server checks the fields and hands the submission to `sendToSupport()` in `server/support.js`. The browser form currently shows a success message without posting whenever its honeypot field is present (including when empty), so ordinary browser submissions are not forwarded to support.
+The contact form posts to `POST /contact`. The server checks the fields and hands the submission to `sendToSupport()` in `server/support.js`. A filled honeypot or submission in under three seconds receives the same success response as a real submission but is not forwarded to support.
 
 In production `sendToSupport()` emails support@calicomedia.co. Locally it appends one JSON line per submission to `data/submissions.jsonl` and logs it to the console instead, so you can see exactly what support would receive:
 

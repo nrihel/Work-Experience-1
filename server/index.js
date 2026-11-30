@@ -12,8 +12,13 @@ app.use(express.static(path.join(__dirname, '..', 'public'), { extensions: ['htm
 app.post('/contact', (req, res) => {
   const honeypotFilled = typeof req.body.company_website === 'string'
     && req.body.company_website.trim() !== '';
-  const formStartedAt = Number(req.body.formStartedAt);
-  const submittedTooFast = !Number.isFinite(formStartedAt)
+  const rawFormStartedAt = req.body.formStartedAt;
+  const hasFormStartedAt = (typeof rawFormStartedAt === 'number'
+      || typeof rawFormStartedAt === 'string')
+    && String(rawFormStartedAt).trim() !== '';
+  const formStartedAt = hasFormStartedAt ? Number(rawFormStartedAt) : NaN;
+  const submittedTooFast = !hasFormStartedAt
+    || !Number.isFinite(formStartedAt)
     || Date.now() - formStartedAt < 3000;
 
   if (honeypotFilled || submittedTooFast) {
@@ -32,6 +37,10 @@ app.post('/contact', (req, res) => {
   res.json({ ok: true });
 });
 
-app.listen(PORT, () => {
-  console.log(`Calico Media site running at http://localhost:${PORT}`);
-});
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`Calico Media site running at http://localhost:${PORT}`);
+  });
+}
+
+module.exports = app;
